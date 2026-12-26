@@ -1,0 +1,6 @@
+// Looks at the game in a real browser. usage: node tools/shots.mjs <url> <out> [level,...]
+import { createRequire } from "node:module"; const { chromium } = createRequire(import.meta.url)(process.env.PW); const [url, out, which = "title"] = process.argv.slice(2);
+const b = await chromium.launch({ executablePath: process.env.CHROME, args: [...(process.env.GPU ? ["--use-angle=gl-egl", "--ignore-gpu-blocklist"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])] }), [w, h] = (process.env.SIZE ?? "1280x800").split("x").map(Number), p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: w < 700, isMobile: w < 700 }), err = [];
+p.on("pageerror", e => err.push(String(e))); p.on("console", m => m.type() === "error" && err.push(m.text())); await p.goto(url + "#test"); await p.waitForTimeout(1500);
+for (const k of which.split(",")) { const [n, part] = k.split(":"); if (n !== "title") { await p.evaluate(([n, part]) => { document.getElementById("begin"); window.game.start(+n); const a = window.game.answers[+n]; for (const i of [...a].sort((x, y) => x - y).slice(0, Math.floor(a.length * +(part ?? 0)))) window.game.put(i); }, [n, part]); await p.waitForTimeout(part === "1" ? 6500 : 1800); } await p.screenshot({ path: `${out}/${w}-${k.replace(":", "-")}.png` }); }
+console.log(err.length ? err : "keine Fehler"); await b.close();

@@ -1,0 +1,10 @@
+[
+ {"id":"twice","lines":["This pile of blocks is right twice. From one lamp, it is him. From the other lamp, it is him again.","The game is called Between Two Lamps. A person set the goal and the limits. Claude Code did the design, the code, and the tests. Here is how, and what went wrong."]},
+ {"id":"rule","lines":["The whole puzzle is one small rule. A block has three numbers: across, up, and deep.","One lamp keeps across and up. The other keeps deep and up. Height is the only thing both walls share."]},
+ {"id":"search","lines":["So we draw the two pictures first, and let the computer look for the pile. It adds a block, takes one away, and pays for every missing shadow, and for every block that floats.","It starts wild, and slowly cools down. This is called simulated annealing.","Four of our first drawings had no answer at all. We learned that before any player could."]},
+ {"id":"seams","lines":["The shadows are not painted. Each lamp is a real light. But the blocks have round edges, so light slipped through the gaps.","So the lamps now see a different block than you do. Its edges are sharp, and the gaps are closed."]},
+ {"id":"song","lines":["When both walls are right, they turn into sheet music. Columns are time, rows are pitch. One wall is the right hand, the other wall is the left."]},
+ {"id":"stuck","lines":["Then we filmed the trailer, and the hand on the screen got stuck.","Every test was green. But the one that played all twelve levels placed its blocks by calling the code. Nobody had asked whether a mouse could get there.","In eleven of twelve levels, our own answer could not be built with a mouse."]},
+ {"id":"fix","lines":["Some places only touch the back of a block, or its underside. So now you can walk around the table, and even look up through it.","And there is a new test. It has to point at every block of every answer."]},
+ {"id":"end","lines":["If you build puzzles with an A I, keep two questions apart. Does an answer exist? And can a hand reach it?"]}
+]
